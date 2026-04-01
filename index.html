@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahrshi Vedvyas Sansthan | Sahdoura</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --mvs-blue: #0d47a1;
+            --mvs-gold: #ffc107;
+            --mvs-orange: #ff6f00;
+            --bg-light: #f0f2f5;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: var(--bg-light); color: #333; padding-bottom: 80px; }
+
+        header {
+            background: var(--mvs-blue);
+            padding: 12px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .header-main { display: flex; align-items: center; }
+        .logo-circle {
+            width: 45px; height: 45px;
+            background: white; border-radius: 50%;
+            border: 2px solid var(--mvs-gold);
+            overflow: hidden; margin-right: 12px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .logo-circle img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .header-text h1 { font-size: 0.9rem; letter-spacing: 0.5px; line-height: 1.1; }
+        .header-text p { font-size: 0.6rem; color: var(--mvs-gold); font-weight: 600; }
+
+        .header-actions { display: flex; align-items: center; gap: 15px; }
+        .admin-gear { color: white; font-size: 1.1rem; cursor: pointer; opacity: 0.6; transition: 0.3s; }
+        .admin-gear:hover { opacity: 1; transform: rotate(90deg); color: var(--mvs-gold); }
+
+        .user-profile-link {
+            width: 35px; height: 35px; border-radius: 50%;
+            border: 2px solid var(--mvs-gold); overflow: hidden; background: white;
+            display: flex; align-items: center; justify-content: center;
+        }
+        #header-user-img { width: 100%; height: 100%; object-fit: cover; }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 193, 7, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(255, 193, 7, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 193, 7, 0); }
+        }
+
+        .hero-banner { background: linear-gradient(135deg, var(--mvs-blue), #1976d2); color: white; padding: 35px 20px; text-align: center; border-radius: 0 0 25px 25px; }
+        .hero-banner h2 { font-size: 1.4rem; margin-bottom: 5px; }
+        .tagline { font-size: 0.85rem; opacity: 0.9; font-style: italic; }
+
+        .main-container { padding: 15px; }
+        .feature-card { background: white; border-radius: 15px; padding: 18px; margin-bottom: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .section-title { color: var(--mvs-blue); font-size: 1.1rem; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; border-bottom: 2px solid #eee; padding-bottom: 8px; }
+        
+        .student-review { background: #f8f9fa; padding: 15px; border-radius: 15px; margin-bottom: 15px; border-left: 5px solid var(--mvs-gold); }
+        .student-name { font-weight: 700; color: var(--mvs-blue); font-size: 0.9rem; margin-bottom: 5px; display: block; }
+
+        .btn-row { display: flex; gap: 10px; margin: 15px 0; }
+        .btn { flex: 1; padding: 12px; border-radius: 10px; text-decoration: none; color: white; text-align: center; font-weight: bold; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .btn-live { background: #e53935; }
+        .btn-whatsapp { background: #25D366; }
+
+        .progress-bar { width: 100%; background: #ddd; height: 8px; border-radius: 10px; overflow: hidden; margin: 10px 0; }
+        .progress-fill { width: 85%; background: #4caf50; height: 100%; }
+
+        .tab-bar { position: fixed; bottom: 0; width: 100%; background: white; display: flex; justify-content: space-around; padding: 12px 0; box-shadow: 0 -3px 10px rgba(0,0,0,0.1); z-index: 1001; }
+        .tab-item { text-decoration: none; color: #888; text-align: center; font-size: 0.7rem; }
+        .tab-item i { font-size: 1.3rem; display: block; margin-bottom: 3px; }
+        .tab-item.active { color: var(--mvs-blue); font-weight: bold; }
+
+        footer { text-align: center; padding: 30px 15px; background: #222; color: #aaa; font-size: 0.75rem; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-main">
+            <div class="logo-circle">
+                <img src="https://i.ibb.co/Bm8J3MN/1000014823.png" alt="MVS Logo">
+            </div>
+            <div class="header-text">
+                <h1>MAHRSHI VEDVYAS</h1>
+                <p>SANSTHAN • SAHDOURA</p>
+            </div>
+        </div>
+        
+        <div class="header-actions">
+            <i class="fas fa-cog admin-gear" onclick="checkAdmin()"></i>
+            <a href="profile.html" class="user-profile-link">
+                <img id="header-user-img" src="https://www.w3schools.com/howto/img_avatar.png" alt="User">
+            </a>
+            <a href="store.html" class="basket-link" style="color:white; font-size:1.2rem; position:relative; text-decoration:none;">
+                <i class="fas fa-shopping-basket"></i>
+                <span id="store-count-badge" style="position:absolute; top:-5px; right:-8px; background:red; font-size:0.6rem; padding:2px 5px; border-radius:50%; display:none;">0</span>
+            </a>
+        </div>
+    </header>
+
+    <section class="hero-banner">
+        <h2>Shiksha: Kaise aur Kyun?</h2>
+        <p class="tagline">Skill Development & Concept-Based Learning Hub</p>
+    </section>
+
+    <div class="main-container" style="padding-bottom: 0;">
+        <div class="btn-row">
+            <a href="https://youtube.com/@axelacadmy-im3pb" target="_blank" class="btn btn-live">
+                <i class="fab fa-youtube"></i> LIVE CLASS
+            </a>
+            <a href="https://api.whatsapp.com/send?phone=919516257132" target="_blank" class="btn btn-whatsapp">
+                <i class="fab fa-whatsapp"></i> WHATSAPP
+            </a>
+        </div>
+    </div>
+
+    <div class="main-container">
+
+        <div style="background: linear-gradient(135deg, #0d47a1, #1a237e); border-radius: 20px; padding: 20px; color: white; text-align: center; border: 2px solid var(--mvs-gold); margin-bottom: 20px;">
+            <div style="background: var(--mvs-gold); color: #000; display: inline-block; padding: 4px 12px; border-radius: 50px; font-weight: 800; font-size: 0.7rem; margin-bottom: 10px; animation: pulse 2s infinite;">ADMISSION OPEN 2026-27</div>
+            <h3 style="font-size: 1.3rem; margin-bottom: 10px;">नये सत्र की शुरुआत! 🚀</h3>
+            <img src="https://i.ibb.co/fz8CBcJX/1000014823.png" alt="Science Experiment" style="width: 100%; border-radius: 15px; margin-bottom: 15px; border: 2px solid rgba(255,255,255,0.3);">
+            <div style="display: flex; gap: 10px;">
+                <div style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 12px; flex: 1;">
+                    <p style="font-size: 0.6rem; color: var(--mvs-gold);">PHASE 1</p>
+                    <p style="font-weight: 700;">01 MARCH</p>
+                </div>
+                <div style="background: rgba(255,255,255,0.1); padding: 10px; border-radius: 12px; flex: 1;">
+                    <p style="font-size: 0.6rem; color: var(--mvs-gold);">PHASE 2</p>
+                    <p style="font-weight: 700;">01 APRIL</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="background: #e3f2fd; border: 2px dashed #2196f3; padding: 15px; border-radius: 20px; margin-bottom: 15px; display: flex; align-items: center; gap: 12px;">
+            <div style="font-size: 2rem;">🚁</div>
+            <div>
+                <h4 style="color: #1565c0; font-size: 0.9rem;">Drone & Robotics Workshop</h4>
+                <p style="font-size: 0.7rem; color: #555;">खुद का ड्रोन और रोबोट बनाना सीखें।</p>
+            </div>
+        </div>
+
+        <div style="background: #fff3e0; border: 2px solid #ff9800; padding: 15px; border-radius: 20px; margin-bottom: 15px;">
+            <h4 style="color: #e65100; font-size: 0.9rem;"><i class="fas fa-rocket"></i> Sunday Science Special</h4>
+            <p style="font-size: 0.7rem; color: #444;">वाटर रॉकेट लॉन्चिंग का सीधा अनुभव इस रविवार!</p>
+        </div>
+
+        <div style="background: #f3e5f5; border-left: 6px solid #9c27b0; padding: 15px; border-radius: 20px; margin-bottom: 15px;">
+            <h4 style="color: #4a148c; font-size: 0.9rem;"><i class="fas fa-university"></i> अधिकारी बनने की तैयारी</h4>
+            <p style="font-size: 0.7rem; color: #555;">कक्षा 6वीं से 10वीं तक के लिए मजबूत फाउंडेशन बैच।</p>
+        </div>
+
+        <div style="background: #e8f5e9; border: 1px solid #4caf50; padding: 15px; border-radius: 20px; margin-bottom: 15px;">
+            <h4 style="color: #2e7d32; font-size: 0.9rem;"><i class="fas fa-code"></i> Android App Development</h4>
+            <p style="font-size: 0.7rem; color: #444;">कोडिंग सीखें और खुद का ऐप प्ले स्टोर पर डालें।</p>
+            <div class="progress-bar"><div class="progress-fill"></div></div>
+            <p style="font-size: 0.6rem; color: #666;">85% एडमिशन पूरे - जल्दी करें!</p>
+        </div>
+
+        <div style="background: #fafafa; border: 1px solid #ddd; padding: 15px; border-radius: 20px; margin-bottom: 20px; display: flex; align-items: center; gap: 12px;">
+            <div style="font-size: 2rem;">🎨</div>
+            <div>
+                <h4 style="color: #333; font-size: 0.9rem;">Wall Art & Creative Painting</h4>
+                <p style="font-size: 0.7rem; color: #666;">शिक्षा के साथ हुनर का विकास।</p>
+            </div>
+        </div>
+
+        <div class="feature-card" style="border-left: 5px solid var(--mvs-blue);">
+            <h3 class="section-title"><i class="fas fa-history"></i> Hamari Kahani</h3>
+            <p style="font-size: 0.85rem; color: #444; line-height: 1.6;">
+                2 saal pehle humne Sahdoura mein bina kisi bade resource ke shuruwat ki thi. Aaj hum <b>NEP 2020</b> ke saath bacchon ko rasta nahi, manjil dikhate hain.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <h3 class="section-title"><i class="fas fa-users"></i> Chhamakte Sitare</h3>
+            <div class="student-review"><span class="student-name">Kapil</span><p style="font-size: 0.8rem; color: #666;">"Sir ke practical methods se science ab bojh nahi lagta!"</p></div>
+            <div class="student-review"><span class="student-name">Sachin</span><p style="font-size: 0.8rem; color: #666;">"Coding aur Android dev seekhna mera sapna tha."</p></div>
+            <div class="student-review"><span class="student-name">Prince & Arjun</span><p style="font-size: 0.8rem; color: #666;">"Concept clarity ke saath base mazboot ho raha hai."</p></div>
+        </div>
+
+    </div>
+
+    <div class="tab-bar">
+        <a href="index.html" class="tab-item active"><i class="fas fa-home"></i>Home</a>
+        <a href="about.html" class="tab-item"><i class="fas fa-id-card"></i>About</a>
+        <a href="courses.html" class="tab-item"><i class="fas fa-book-reader"></i>Courses</a>
+        <a href="gallery.html" class="tab-item"><i class="fas fa-photo-video"></i>Gallery</a>
+    </div>
+
+    <footer>
+        <p>Mahrshi Vedvyas Sansthan Sahdoura</p>
+        <p style="margin-top: 5px; opacity: 0.6;">Developed by Akash Thakur | © 2026</p>
+    </footer>
+
+    <script>
+        window.onload = function() {
+            const profileData = JSON.parse(localStorage.getItem("mvs_user_profile") || "{}");
+            const authData = JSON.parse(localStorage.getItem("mvs_user_auth") || "{}");
+            const userImgElement = document.getElementById('header-user-img');
+            if (profileData.photo) userImgElement.src = profileData.photo;
+            else if (authData.photo) userImgElement.src = authData.photo;
+
+            updateStoreBadge();
+        };
+
+        function updateStoreBadge() {
+            const items = JSON.parse(localStorage.getItem('mvs_store_items')) || [];
+            const badge = document.getElementById('store-count-badge');
+            if(items.length > 0) {
+                badge.innerText = items.length;
+                badge.style.display = 'block';
+            }
+        }
+
+        function checkAdmin() {
+            const adminNumber = "9516257132";
+            const adminPass = "manoj";
+            const userNumber = prompt("Admin Mobile Number दर्ज करें:");
+            if (userNumber === adminNumber) {
+                const userPass = prompt("Secret Passcode दर्ज करें:");
+                if (userPass === adminPass) {
+                    window.location.href = "admin.html";
+                } else { alert("गलत पासवर्ड!"); }
+            } else if (userNumber !== null) { alert("गलत नंबर!"); }
+        }
+    </script>
+</body>
+</html>

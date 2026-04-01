@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Axel Academy | Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --primary: #1a237e; --secondary: #d32f2f; --bg: #f0f2f5; --orange: #fb641b; --blue: #2874f0; }
+        body { font-family: sans-serif; background: var(--bg); margin: 0; padding: 20px; }
+        .admin-container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h1 { color: var(--primary); text-align: center; font-size: 1.5rem; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; color: #333; }
+        input, textarea, select { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: var(--primary); color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; margin-top: 10px; }
+        button:active { background: var(--secondary); }
+        .btn-store { background: var(--orange); } 
+        .btn-banner { background: var(--blue); } /* बैनर के लिए नया रंग */
+        .status { text-align: center; color: green; font-weight: bold; margin-top: 10px; display: none; }
+        .nav-back { margin-bottom: 15px; display: inline-block; text-decoration: none; color: var(--primary); font-weight: bold; }
+        .section-divider { border: 0; border-top: 2px dashed #eee; margin: 30px 0; }
+    </style>
+</head>
+<body>
+
+    <div class="admin-container">
+        <a href="index.html" class="nav-back"><i class="fas fa-arrow-left"></i> Back to Website</a>
+        <h1><i class="fas fa-user-shield"></i> Axel Admin Panel</h1>
+        <hr style="margin: 15px 0; border: 0; border-top: 1px solid #eee;">
+
+        <div class="form-group">
+            <label>Daily Editorial / Notice Board Text</label>
+            <input type="text" id="edit-title" placeholder="यह टेक्स्ट स्टोर की चलती पट्टी में दिखेगा">
+        </div>
+        <div class="form-group">
+            <label>Editorial Content</label>
+            <textarea id="edit-content" rows="4" placeholder="Write your daily editorial here..."></textarea>
+        </div>
+
+        <div class="form-group">
+            <label>YouTube Video ID</label>
+            <input type="text" id="video-id" placeholder="e.g. dQw4w9WgXcQ">
+        </div>
+
+        <div class="form-group" style="display: flex; gap: 10px;">
+            <div style="flex:1;">
+                <label>School Fee</label>
+                <input type="number" id="fee-school" placeholder="500">
+            </div>
+            <div style="flex:1;">
+                <label>Competition Fee</label>
+                <input type="number" id="fee-comp" placeholder="800">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>New Art/Painting Image URL</label>
+            <input type="text" id="art-url" placeholder="Paste Image Link here">
+        </div>
+
+        <button onclick="updateWebsite()"><i class="fas fa-save"></i> UPDATE WEBSITE NOW</button>
+
+
+        <hr class="section-divider">
+        <h2 style="color: var(--blue); font-size: 1.2rem; text-align: center;"><i class="fas fa-images"></i> Banner & Ad Manager</h2>
+        
+        <div class="form-group">
+            <label>Banner Type (कहाँ दिखाना है?)</label>
+            <select id="bannerType">
+                <option value="main">Main Slider (बड़ा पोस्टर - Top)</option>
+                <option value="mini">Mini Banner (छोटा - Bottom Slider)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Banner Image URL</label>
+            <input type="text" id="adUrl" placeholder="इमेज का लिंक यहाँ पेस्ट करें">
+        </div>
+
+        <div class="form-group">
+            <label>Title / Offer Text</label>
+            <input type="text" id="adTitle" placeholder="उदा: 70% OFF या New Batch">
+        </div>
+
+        <button onclick="launchAd()" class="btn-banner"><i class="fas fa-upload"></i> UPLOAD BANNER</button>
+        <button onclick="clearAds()" style="background:#666; font-size: 0.8rem;">Clear All Banners</button>
+
+
+        <hr class="section-divider">
+        <h2 style="color: var(--orange); font-size: 1.2rem; text-align: center;"><i class="fas fa-cart-plus"></i> Store Manager</h2>
+
+        <div class="form-group">
+            <label>Product Name</label>
+            <input type="text" id="pName" placeholder="e.g. Science Experiment Book">
+        </div>
+
+        <div style="display: flex; gap: 10px;" class="form-group">
+            <div style="flex:1;">
+                <label>Icon (Emoji)</label>
+                <input type="text" id="pImg" placeholder="e.g. 🧪 or 📕">
+            </div>
+            <div style="flex:1;">
+                <label>Category</label>
+                <select id="pCat">
+                    <option value="Notes">Notes</option>
+                    <option value="Book">Book</option>
+                    <option value="Paper">Paper</option>
+                    <option value="Kit">Science Kit</option>
+                </select>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 10px;" class="form-group">
+            <div style="flex:1;">
+                <label>Offer Price (₹)</label>
+                <input type="number" id="pPrice" placeholder="199">
+            </div>
+            <div style="flex:1;">
+                <label>MRP / Old Price (₹)</label>
+                <input type="number" id="pOldPrice" placeholder="499">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Product Details (खासियत)</label>
+            <textarea id="pDesc" rows="3" placeholder="इस प्रोडक्ट में क्या खास है..."></textarea>
+        </div>
+
+        <button onclick="launchProduct()" class="btn-store"><i class="fas fa-rocket"></i> LAUNCH IN STORE</button>
+
+        <p id="status-msg" class="status">Website Updated Successfully!</p>
+    </div>
+
+    <script>
+        // 1. Purana Update Function (Notice Board/Patti isi se control hogi)
+        function updateWebsite() {
+            const title = document.getElementById('edit-title').value;
+            const content = document.getElementById('edit-content').value;
+            const video = document.getElementById('video-id').value;
+            const feeS = document.getElementById('fee-school').value;
+            const feeC = document.getElementById('fee-comp').value;
+
+            localStorage.setItem('axel_editorial_title', title);
+            localStorage.setItem('axel_editorial_content', content);
+            localStorage.setItem('axel_video_id', video);
+            localStorage.setItem('axel_fee_school', feeS);
+            localStorage.setItem('axel_fee_comp', feeC);
+
+            showStatus("General Content & Notice Updated!");
+        }
+
+        // 2. Naya Banner Launch Function
+        function launchAd() {
+            const type = document.getElementById('bannerType').value;
+            const url = document.getElementById('adUrl').value;
+            const title = document.getElementById('adTitle').value;
+
+            if(!url) { alert("Image URL जरूरी है!"); return; }
+
+            const newAd = { title: title || "Axel Special", url: url, offer: "Check Now" };
+
+            // Main Slider ke liye alag storage, Mini ke liye alag
+            let storageKey = (type === 'main') ? 'mvs_ads' : 'mvs_mini_ads';
+            let ads = JSON.parse(localStorage.getItem(storageKey)) || [];
+            
+            ads.unshift(newAd); 
+            if(ads.length > 8) ads.pop(); // Max 8 banners
+            
+            localStorage.setItem(storageKey, JSON.stringify(ads));
+            showStatus("Banner Uploaded Successfully!");
+            
+            document.getElementById('adUrl').value = "";
+            document.getElementById('adTitle').value = "";
+        }
+
+        // 3. Purana Store Function
+        function launchProduct() {
+            const name = document.getElementById('pName').value;
+            const img = document.getElementById('pImg').value;
+            const price = document.getElementById('pPrice').value;
+            const oldPrice = document.getElementById('pOldPrice').value;
+            const desc = document.getElementById('pDesc').value;
+            const cat = document.getElementById('pCat').value;
+
+            if(!name || !price) {
+                alert("कृपया नाम और कीमत जरूर भरें!");
+                return;
+            }
+
+            const newItem = {
+                name: name, img: img || "📕", price: price,
+                oldPrice: oldPrice || (parseInt(price) + 100),
+                desc: desc, category: cat
+            };
+
+            let items = JSON.parse(localStorage.getItem('mvs_store_items')) || [];
+            items.unshift(newItem);
+            localStorage.setItem('mvs_store_items', JSON.stringify(items));
+
+            showStatus("Product Added to Store!");
+            document.getElementById('pName').value = "";
+            document.getElementById('pPrice').value = "";
+        }
+
+        function clearAds() {
+            if(confirm("क्या आप सारे पुराने बैनर हटाना चाहते हैं?")) {
+                localStorage.removeItem('mvs_ads');
+                localStorage.removeItem('mvs_mini_ads');
+                alert("Banners Cleared!");
+            }
+        }
+
+        function showStatus(msg) {
+            const status = document.getElementById('status-msg');
+            status.innerText = msg;
+            status.style.display = 'block';
+            setTimeout(() => { status.style.display = 'none'; }, 3000);
+        }
+    </script>
+</body>
+</html>

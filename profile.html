@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | MVS Sahdoura</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root { --mvs-blue: #0d47a1; --mvs-gold: #ffc107; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        
+        body { background: #f0f2f5; padding-top: 60px; }
+
+        /* Header with Back & Cross Buttons */
+        .profile-header {
+            position: fixed; top: 0; width: 100%; background: white;
+            padding: 15px 20px; display: flex; justify-content: space-between;
+            align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); z-index: 100;
+        }
+        .header-btn { font-size: 1.2rem; color: var(--mvs-blue); cursor: pointer; text-decoration: none; }
+
+        .container { max-width: 500px; margin: 20px auto; padding: 20px; }
+
+        /* Attractive Profile Photo Circle */
+        .photo-section { text-align: center; margin-bottom: 30px; position: relative; }
+        .photo-wrapper {
+            width: 130px; height: 130px; margin: 0 auto;
+            position: relative; border-radius: 50%;
+            border: 4px solid var(--mvs-gold); padding: 5px; background: white;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        #profile-img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+        
+        .edit-icon {
+            position: absolute; bottom: 5px; right: 5px;
+            background: var(--mvs-blue); color: white;
+            width: 35px; height: 35px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            border: 3px solid white; cursor: pointer; font-size: 0.9rem;
+        }
+
+        /* Form Styling */
+        .form-card { background: white; padding: 25px; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .input-group { margin-bottom: 18px; }
+        label { display: block; font-size: 0.8rem; font-weight: 700; color: #555; margin-bottom: 6px; text-transform: uppercase; }
+        input {
+            width: 100%; padding: 12px 15px; border: 1.5px solid #eee;
+            border-radius: 12px; font-size: 0.95rem; outline: none; transition: 0.3s;
+        }
+        input:focus { border-color: var(--mvs-blue); background: #f9fbff; }
+
+        .save-btn {
+            width: 100%; background: var(--mvs-blue); color: white;
+            border: none; padding: 16px; border-radius: 15px;
+            font-weight: 700; font-size: 1rem; cursor: pointer;
+            box-shadow: 0 10px 20px rgba(13,71,161,0.2); transition: 0.3s;
+        }
+        .save-btn:hover { transform: translateY(-2px); background: #0a3d8a; }
+
+        #file-input { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="profile-header">
+        <a href="index.html" class="header-btn"><i class="fas fa-arrow-left"></i></a>
+        <span style="font-weight: 700; color: var(--mvs-blue);">My Profile</span>
+        <a href="index.html" class="header-btn"><i class="fas fa-times"></i></a>
+    </div>
+
+    <div class="container">
+        <div class="photo-section">
+            <div class="photo-wrapper">
+                <img id="profile-img" src="https://via.placeholder.com/150" alt="Profile">
+                <label for="file-input" class="edit-icon">
+                    <i class="fas fa-camera"></i>
+                </label>
+            </div>
+            <input type="file" id="file-input" accept="image/*" onchange="previewImage(event)">
+            <p style="margin-top: 10px; font-size: 0.8rem; color: #777;">Photo badalne ke liye camera par click karein</p>
+        </div>
+
+        <div class="form-card">
+            <div class="input-group">
+                <label>Vidyarthi ka Naam</label>
+                <input type="text" id="p-name" placeholder="Pura naam likhein">
+            </div>
+
+            <div class="input-group">
+                <label>Mata/Pita ka Naam</label>
+                <input type="text" id="p-parent" placeholder="Abhibhavak ka naam">
+            </div>
+
+            <div class="input-group">
+                <label>Shahar ka Naam</label>
+                <input type="text" id="p-city" placeholder="Jaise: Sahdoura">
+            </div>
+
+            <div class="input-group">
+                <label>School ka Naam</label>
+                <input type="text" id="p-school" placeholder="Apne school ka naam">
+            </div>
+
+            <div class="input-group">
+                <label>Mata/Pita ka Mobile No.</label>
+                <input type="tel" id="p-mobile" placeholder="+91 XXXXX XXXXX">
+            </div>
+
+            <button class="save-btn" onclick="saveProfile()">SAVE PROFILE</button>
+        </div>
+    </div>
+
+    <script>
+        // Page load hote hi purana data bharna
+        window.onload = function() {
+            const authData = JSON.parse(localStorage.getItem("mvs_user_auth") || "{}");
+            const profileData = JSON.parse(localStorage.getItem("mvs_user_profile") || "{}");
+
+            if (authData.photo) document.getElementById('profile-img').src = authData.photo;
+            if (profileData.name || authData.name) document.getElementById('p-name').value = profileData.name || "";
+            if (profileData.parent) document.getElementById('p-parent').value = profileData.parent;
+            if (profileData.city) document.getElementById('p-city').value = profileData.city;
+            if (profileData.school) document.getElementById('p-school').value = profileData.school;
+            if (profileData.phone) document.getElementById('p-mobile').value = profileData.phone;
+        };
+
+        // Photo Preview Function
+        function previewImage(event) {
+            const reader = new FileReader();
+            reader.onload = function() {
+                const output = document.getElementById('profile-img');
+                output.src = reader.result;
+                // Photo ko temporary local storage mein save karna
+                localStorage.setItem("temp_profile_pic", reader.result);
+            }
+            reader.readAsDataURL(event.target.files[0]);
+        }
+
+        // Save Function
+        function saveProfile() {
+            const updatedData = {
+                name: document.getElementById('p-name').value,
+                parent: document.getElementById('p-parent').value,
+                city: document.getElementById('p-city').value,
+                school: document.getElementById('p-school').value,
+                phone: document.getElementById('p-mobile').value,
+                photo: document.getElementById('profile-img').src
+            };
+
+            // LocalStorage mein save karna taaki Home Page par dikhe
+            localStorage.setItem("mvs_user_profile", JSON.stringify(updatedData));
+            
+            alert("Badhai ho! Profile save ho gayi hai.");
+            // Seedha Home Page (index.html) par bhej dena
+            window.location.href = "index.html"; 
+        }
+    </script>
+</body>
+</html>

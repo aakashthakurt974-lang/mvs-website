@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Axel Mega Store | Premium</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --fk-blue: #2874f0; --fk-yellow: #ffeb3b; --fk-orange: #fb641b; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: #f1f3f6; padding-bottom: 70px; overflow-x: hidden; }
+
+        /* Header */
+        .header { background: var(--fk-blue); color: white; padding: 12px 15px; position: sticky; top: 0; z-index: 1000; display: flex; align-items: center; justify-content: space-between; }
+        
+        /* 1. Animated Notice Bar */
+        .notice-bar { background: var(--fk-yellow); overflow: hidden; white-space: nowrap; padding: 8px 0; border-bottom: 1px solid #ddd; }
+        .notice-text { display: inline-block; animation: marquee 15s linear infinite; font-weight: bold; color: #d32f2f; }
+        @keyframes marquee { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+
+        /* Search */
+        .search-area { background: var(--fk-blue); padding: 5px 15px 10px; }
+        .search-box { background: white; padding: 8px 15px; border-radius: 4px; display: flex; align-items: center; gap: 10px; }
+        .search-box input { border: none; width: 100%; outline: none; font-size: 0.9rem; }
+
+        /* 2. Big Ad Slider (Auto-Animated) */
+        .slider-container { width: 100%; overflow: hidden; padding: 10px; background: #fff; }
+        .main-slider { display: flex; transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1); }
+        .ad-card { min-width: 100%; height: 160px; flex-shrink: 0; position: relative; border-radius: 8px; overflow: hidden; margin-right: 10px; }
+        .ad-card img { width: 100%; height: 100%; object-fit: cover; }
+        .ad-overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.8)); color: white; padding: 10px; }
+
+        /* 3. Category Scroll */
+        .cat-row { background: white; display: flex; overflow-x: auto; padding: 15px 10px; gap: 20px; scrollbar-width: none; border-bottom: 1px solid #ddd; }
+        .cat-item { flex-shrink: 0; text-align: center; }
+        .cat-icon { width: 50px; height: 50px; background: #f0f5ff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; border: 1px solid #e0e0e0; margin-bottom: 5px; }
+
+        /* 4. Mini Banner Slider (Animated Left to Right) */
+        .mini-container { overflow: hidden; padding: 10px; background: #f1f3f6; }
+        .mini-slider { display: flex; gap: 10px; animation: slideMini 20s linear infinite; width: max-content; }
+        .mini-banner { min-width: 150px; height: 80px; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 0.75rem; text-align: center; padding: 10px; }
+        @keyframes slideMini { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* Product Grid (Flipkart Style Restored) */
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px; }
+        .item-card { background: white; border-radius: 4px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.05); cursor: pointer; }
+        .item-img { height: 140px; display: flex; align-items: center; justify-content: center; font-size: 3.5rem; background: #fff; border-bottom: 1px solid #f0f0f0; }
+        .item-info { padding: 10px; }
+        .item-title { font-size: 0.8rem; height: 35px; overflow: hidden; font-weight: 500; }
+        .rating { background: #388e3c; color: white; font-size: 0.65rem; padding: 2px 6px; border-radius: 3px; display: inline-block; margin: 5px 0; }
+        .price-box { display: flex; align-items: center; gap: 5px; }
+        .now { font-weight: 700; font-size: 0.95rem; }
+        .old { font-size: 0.75rem; color: #878787; text-decoration: line-through; }
+        .off { color: #388e3c; font-size: 0.75rem; font-weight: 700; }
+
+        /* Bottom Nav */
+        .bottom-nav { position: fixed; bottom: 0; width: 100%; background: white; display: flex; border-top: 1px solid #ddd; z-index: 1001; }
+        .nav-link { flex: 1; text-align: center; padding: 10px; color: #666; text-decoration: none; font-size: 0.7rem; }
+        .nav-link.active { color: var(--fk-blue); font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <i class="fas fa-arrow-left" onclick="history.back()"></i>
+        <span style="font-weight:bold; font-size:1.1rem;">Axel Mega Store</span>
+        <i class="fas fa-shopping-cart"></i>
+    </div>
+
+    <div class="notice-bar">
+        <div class="notice-text" id="notice-text">🚀 Loading Axel Academy Updates... Stay Tuned! 🚀</div>
+    </div>
+
+    <div class="search-area">
+        <div class="search-box">
+            <i class="fas fa-search" style="color:#999;"></i>
+            <input type="text" placeholder="Search Books, Notes, Kits...">
+        </div>
+    </div>
+
+    <div class="slider-container">
+        <div class="main-slider" id="main-slider">
+            </div>
+    </div>
+
+    <div class="cat-row">
+        <div class="cat-item"><div class="cat-icon">📁</div><span>Class 10</span></div>
+        <div class="cat-item"><div class="cat-icon">📝</div><span>Notes</span></div>
+        <div class="cat-item"><div class="cat-icon">🧪</div><span>Experiments</span></div>
+        <div class="cat-item"><div class="cat-icon">📑</div><span>Papers</span></div>
+    </div>
+
+    <div class="mini-container">
+        <div class="mini-slider">
+            <div class="mini-banner" style="background:#2196f3;">FREE MOCK TEST <br>Available</div>
+            <div class="mini-banner" style="background:#e91e63;">TOPPER NOTES <br>70% OFF</div>
+            <div class="mini-banner" style="background:#4caf50;">SCIENCE KITS <br>New Stock</div>
+            <div class="mini-banner" style="background:#ff9800;">EXAM PAPERS <br>PDF Ready</div>
+            <div class="mini-banner" style="background:#2196f3;">FREE MOCK TEST <br>Available</div>
+            <div class="mini-banner" style="background:#e91e63;">TOPPER NOTES <br>70% OFF</div>
+        </div>
+    </div>
+
+    <div id="product-grid" class="grid"></div>
+
+    <div class="bottom-nav">
+        <a href="index.html" class="nav-link"><i class="fas fa-home"></i><br>Home</a>
+        <a href="store.html" class="nav-link active"><i class="fas fa-store"></i><br>Store</a>
+        <a href="admin.html" class="nav-link"><i class="fas fa-user-shield"></i><br>Admin</a>
+    </div>
+
+    <script>
+        function loadStore() {
+            // 1. Notice Text (From Admin Editorial)
+            const news = localStorage.getItem('axel_editorial_title') || "Axel Academy Sahdowra में आपका स्वागत है!";
+            document.getElementById('notice-text').innerText = "🔥 " + news + " | " + news + " 🔥";
+
+            // 2. Load Ads
+            const ads = JSON.parse(localStorage.getItem('mvs_ads')) || [];
+            const slider = document.getElementById('main-slider');
+            if(ads.length > 0) {
+                slider.innerHTML = ads.map(ad => `
+                    <div class="ad-card">
+                        <img src="${ad.url}" onerror="this.src='https://via.placeholder.com/400x160'">
+                        <div class="ad-overlay"><b>${ad.title}</b><br><small>${ad.offer}</small></div>
+                    </div>`).join('');
+                startAutoAds();
+            } else {
+                slider.innerHTML = '<div class="ad-card" style="background:var(--fk-blue); display:flex; align-items:center; justify-content:center; color:white;">Axel Mega Store</div>';
+            }
+
+            // 3. Load Products (Full Original Details)
+            const items = JSON.parse(localStorage.getItem('mvs_store_items')) || [];
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = items.map((item, index) => {
+                const offPercent = Math.round(((item.oldPrice - item.price) / item.oldPrice) * 100);
+                return `
+                    <div class="item-card" onclick="buyNow(${index})">
+                        <div class="item-img">${item.img || '📕'}</div>
+                        <div class="item-info">
+                            <p class="item-title">${item.name}</p>
+                            <div class="rating">4.9 ★</div>
+                            <div class="price-box">
+                                <span class="now">₹${item.price}</span>
+                                <span class="old">₹${item.oldPrice}</span>
+                                <span class="off">${offPercent}% off</span>
+                            </div>
+                        </div>
+                    </div>`;
+            }).join('');
+        }
+
+        let slideIdx = 0;
+        function startAutoAds() {
+            const slider = document.getElementById('main-slider');
+            const total = document.querySelectorAll('.ad-card').length;
+            setInterval(() => {
+                slideIdx = (slideIdx + 1) % total;
+                slider.style.transform = `translateX(-${slideIdx * 100}%)`;
+            }, 4000);
+        }
+
+        function buyNow(idx) {
+            const items = JSON.parse(localStorage.getItem('mvs_store_items'));
+            const p = items[idx];
+            const msg = `नमस्ते आकाश सर! मुझे यह खरीदना है: \n*प्रोडक्ट:* ${p.name} \n*कीमत:* ₹${p.price}`;
+            window.location.href = `https://api.whatsapp.com/send?phone=919516257132&text=${encodeURIComponent(msg)}`;
+        }
+
+        window.onload = loadStore;
+    </script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>आधारभूत पाठ्यक्रम | महर्षि वेदव्यास संस्थान</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --mvs-blue: #1a237e; --mvs-gold: #ffd600; --mvs-red: #d32f2f; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: #f0f2f5; padding-bottom: 80px; }
+
+        .header { background: var(--mvs-blue); color: white; padding: 40px 20px; text-align: center; border-radius: 0 0 30px 30px; border-bottom: 5px solid var(--mvs-gold); }
+        .container { padding: 15px; max-width: 600px; margin: auto; }
+
+        .founder-card {
+            background: white; border-radius: 20px; padding: 18px; display: flex; align-items: center; gap: 15px;
+            margin-top: -35px; box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .founder-img { width: 80px; height: 80px; border-radius: 50%; border: 3px solid var(--mvs-blue); object-fit: cover; }
+
+        .section-title { margin: 25px 0 15px; font-weight: 700; color: #333; font-size: 1.2rem; border-left: 4px solid var(--mvs-red); padding-left: 10px; }
+
+        /* Subject Cards */
+        .subject-grid { display: grid; grid-template-columns: 1fr; gap: 15px; }
+        .subject-card { background: white; border-radius: 18px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; border: 1px solid #e0e0e0; }
+        .sub-info h4 { color: #1a237e; font-size: 1.1rem; margin-bottom: 5px; }
+        .sub-tag { font-size: 0.75rem; color: #666; background: #f5f5f5; padding: 2px 8px; border-radius: 4px; }
+        
+        .price-box { text-align: right; }
+        .amt { display: block; font-weight: 700; color: #2e7d32; font-size: 1.1rem; margin-bottom: 8px; }
+        .btn-buy { background: var(--mvs-blue); color: white; border: none; padding: 8px 15px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.9rem; }
+
+        /* Payment Modal */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 2000; align-items: center; justify-content: center; }
+        .modal-content { background: white; width: 92%; max-width: 380px; padding: 25px; border-radius: 25px; text-align: center; }
+        .qr-container { width: 100%; margin: 15px 0; border: 1px solid #ddd; border-radius: 15px; padding: 10px; }
+        .qr-container img { width: 100%; height: auto; border-radius: 8px; }
+        .upi-id { background: #fff3e0; padding: 10px; border-radius: 10px; font-weight: 700; margin: 10px 0; color: #e65100; border: 1px dashed #ff9800; }
+        .pay-now-btn { background: #673ab7; color: white; border: none; padding: 15px; border-radius: 12px; font-weight: 700; width: 100%; cursor: pointer; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h2>महर्षि वेदव्यास संस्थान</h2>
+        <p style="font-size: 0.9rem; opacity: 0.9;">आधारभूत पाठ्यक्रम (कक्षा 6-10)</p>
+    </div>
+
+    <div class="container">
+        <div class="founder-card">
+            <img src="https://i.ibb.co/fz8CBcJX/1000014823.png" class="founder-img" alt="Akash Thakur">
+            <div>
+                <p style="font-size: 0.7rem; color: var(--mvs-red); font-weight: 700;">FOUNDER & TEACHER</p>
+                <h3>आकाश ठाकुर</h3>
+                <p style="font-size: 0.75rem; color: #666;">Axel Coaching Classes</p>
+            </div>
+        </div>
+
+        <h3 class="section-title">विषय चयन करें</h3>
+        
+        <div class="subject-grid">
+            <div class="subject-card">
+                <div class="sub-info">
+                    <h4>विज्ञान (Science)</h4>
+                    <span class="sub-tag">NCERT आधारित + प्रैक्टिकल</span>
+                </div>
+                <div class="price-box">
+                    <span class="amt">₹499</span>
+                    <button class="btn-buy" onclick="payNow('Science', '499')">ENROLL</button>
+                </div>
+            </div>
+
+            <div class="subject-card">
+                <div class="sub-info">
+                    <h4>गणित (Mathematics)</h4>
+                    <span class="sub-tag">बेसिक से एडवांस तक</span>
+                </div>
+                <div class="price-box">
+                    <span class="amt">₹499</span>
+                    <button class="btn-buy" onclick="payNow('Mathematics', '499')">ENROLL</button>
+                </div>
+            </div>
+
+            <div class="subject-card">
+                <div class="sub-info">
+                    <h4>सामाजिक विज्ञान</h4>
+                    <span class="sub-tag">इतिहास, भूगोल, नागरिक शास्त्र</span>
+                </div>
+                <div class="price-box">
+                    <span class="amt">₹399</span>
+                    <button class="btn-buy" onclick="payNow('Social Science', '399')">ENROLL</button>
+                </div>
+            </div>
+
+            <div class="subject-card">
+                <div class="sub-info">
+                    <h4>हिंदी (Hindi Literature)</h4>
+                    <span class="sub-tag">व्याकरण + साहित्य</span>
+                </div>
+                <div class="price-box">
+                    <span class="amt">₹299</span>
+                    <button class="btn-buy" onclick="payNow('Hindi', '299')">ENROLL</button>
+                </div>
+            </div>
+
+            <div class="subject-card">
+                <div class="sub-info">
+                    <h4>अंग्रेजी (English)</h4>
+                    <span class="sub-tag">Grammar & Spoken</span>
+                </div>
+                <div class="price-box">
+                    <span class="amt">₹349</span>
+                    <button class="btn-buy" onclick="payNow('English', '349')">ENROLL</button>
+                </div>
+            </div>
+
+            <div class="subject-card">
+                <div class="sub-info">
+                    <h4>संस्कृत (Sanskrit)</h4>
+                    <span class="sub-tag">सरल भाषा ज्ञान</span>
+                </div>
+                <div class="price-box">
+                    <span class="amt">₹249</span>
+                    <button class="btn-buy" onclick="payNow('Sanskrit', '249')">ENROLL</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="payModal" class="modal">
+        <div class="modal-content">
+            <h3 id="course-name" style="color: var(--mvs-blue);">Course Payment</h3>
+            <p id="course-price" style="color: #2e7d32; font-weight: 700; font-size: 1.5rem; margin: 10px 0;">₹0</p>
+            
+            <div class="qr-container">
+                <img src="https://i.ibb.co/VgnMvNn/1000014903.png" alt="PhonePe QR">
+            </div>
+
+            <div class="upi-id">UPI: 9516257132-2@ybl</div>
+
+            <button class="pay-now-btn" id="upi-trigger">PAY VIA PHONEPE / GPAY</button>
+
+            <button class="pay-now-btn" style="background: #25D366;" onclick="whatsappMsg()">
+                <i class="fab fa-whatsapp"></i> स्क्रीनशॉट शेयर करें
+            </button>
+            
+            <p onclick="closeModal()" style="margin-top: 15px; color: #d32f2f; cursor: pointer; font-weight: 600;">Cancel</p>
+        </div>
+    </div>
+
+    <script>
+        let selectedSub = "";
+        function payNow(name, price) {
+            selectedSub = name;
+            document.getElementById('payModal').style.display = 'flex';
+            document.getElementById('course-name').innerText = name;
+            document.getElementById('course-price').innerText = 'Fees: ₹' + price;
+            
+            document.getElementById('upi-trigger').onclick = function() {
+                window.location.href = `upi://pay?pa=9516257132-2@ybl&pn=Akash%20Thakur&am=${price}&cu=INR&tn=MVS_Foundation_${name}`;
+            };
+        }
+
+        function closeModal() { document.getElementById('payModal').style.display = 'none'; }
+
+        function whatsappMsg() {
+            const text = encodeURIComponent(`नमस्ते आकाश सर! मैंने फाउंडेशन कोर्स में "${selectedSub}" विषय के लिए पेमेंट कर दी है। कृपया मेरा एडमिशन कन्फर्म करें।`);
+            window.location.href = `https://wa.me/919516257132?text=${text}`;
+        }
+    </script>
+</body>
+</html>

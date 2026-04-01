@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>महर्षि वेदव्यास संस्थान - कोर्सेज</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: #fdfdfd; padding: 40px 15px; }
+
+        .header { text-align: center; margin-bottom: 40px; }
+        .header h1 { color: #0d47a1; font-size: 1.8rem; font-weight: 700; }
+        .header p { color: #666; font-size: 0.9rem; margin-top: 5px; }
+
+        .container { max-width: 600px; margin: auto; display: flex; flex-direction: column; gap: 20px; }
+
+        .course-card {
+            display: flex; align-items: center; background: white; padding: 25px 20px; border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06); border: 1px solid #f0f0f0; cursor: pointer;
+            transition: 0.3s;
+        }
+        .course-card:active { transform: scale(0.96); }
+
+        /* Icon Colors */
+        .blue-box { border-left: 8px solid #1a237e; }
+        .orange-box { border-left: 8px solid #ff6f00; }
+
+        .icon-box {
+            width: 75px; height: 75px; border-radius: 20px; margin-right: 18px;
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+
+        .info h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; }
+        .info p { font-size: 0.8rem; color: #777; line-height: 1.4; }
+
+        .arrow { margin-left: auto; color: #ddd; font-size: 1.5rem; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>हमारे कोर्सेज चुनें</h1>
+        <p>अपनी पसंद के अनुसार सही विकल्प पर क्लिक करें</p>
+    </div>
+
+    <div class="container">
+        
+        <div class="course-card blue-box" onclick="window.location.href='foundation.html'">
+            <div class="icon-box" style="background: #e8eaf6;">
+                <svg width="42" height="42" viewBox="0 0 24 24" fill="#1a237e">
+                    <path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3L1 9l11 6 11-6-11-6z"/>
+                </svg>
+            </div>
+            <div class="info">
+                <h3 style="color: #1a237e;">आधारभूत पाठ्यक्रम</h3>
+                <p>कक्षा 6 से 10 के मुख्य विषय (NCERT आधारित)</p>
+            </div>
+            <span class="arrow">›</span>
+        </div>
+
+        <div class="course-card orange-box" onclick="window.location.href='skills.html'">
+            <div class="icon-box" style="background: #fff3e0;">
+                <svg width="42" height="42" viewBox="0 0 24 24" fill="#ff6f00">
+                    <path d="M20 18c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/>
+                </svg>
+            </div>
+            <div class="info">
+                <h3 style="color: #ff6f00;">कौशल विकास</h3>
+                <p>डिजिटल स्किल्स, यूट्यूब और एनीमेशन कोर्सेज</p>
+            </div>
+            <span class="arrow">›</span>
+        </div>
+
+    </div>
+
+</body>
+</html>

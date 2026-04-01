@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery & Updates | Mahrshi Vedvyas Sansthan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --mvs-blue: #0d47a1; --mvs-gold: #ffc107; --mvs-orange: #ff6f00; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: #f4f7f6; padding-bottom: 80px; }
+
+        /* Header */
+        header { background: var(--mvs-blue); padding: 12px; display: flex; align-items: center; color: white; position: sticky; top: 0; z-index: 100; }
+        .logo-s { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--mvs-gold); margin-right: 10px; background: white; }
+
+        .container { padding: 15px; }
+        .section-title { color: var(--mvs-blue); font-size: 1.2rem; margin: 20px 0 10px; display: flex; align-items: center; gap: 10px; }
+
+        /* Gallery Grid (Drawing & Events) */
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .grid-item { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 8px rgba(0,0,0,0.1); border: 1px solid #ddd; }
+        .grid-item img { width: 100%; height: 120px; object-fit: cover; display: block; }
+        .grid-item p { font-size: 0.7rem; padding: 8px; text-align: center; font-weight: 600; color: #444; }
+
+        /* Editorial / Current Affairs Card */
+        .update-card { background: white; border-radius: 15px; padding: 15px; margin-bottom: 15px; border-left: 5px solid var(--mvs-orange); box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .update-card h4 { font-size: 1rem; color: var(--mvs-blue); margin-bottom: 5px; }
+        .update-card p { font-size: 0.8rem; color: #666; line-height: 1.4; }
+        .date-tag { font-size: 0.65rem; color: #999; display: block; margin-bottom: 5px; }
+
+        /* Social Media Links */
+        .social-box { display: flex; justify-content: space-around; background: white; padding: 20px; border-radius: 15px; margin-top: 10px; }
+        .social-icon { text-decoration: none; text-align: center; font-size: 0.7rem; color: #333; }
+        .social-icon i { font-size: 2rem; display: block; margin-bottom: 5px; }
+        .fa-instagram { color: #E1306C; }
+        .fa-facebook { color: #1877F2; }
+        .fa-youtube { color: #FF0000; }
+
+        /* Bottom Tab Menu */
+        .tab-bar { position: fixed; bottom: 0; width: 100%; background: white; display: flex; justify-content: space-around; padding: 12px 0; box-shadow: 0 -3px 10px rgba(0,0,0,0.1); z-index: 1000; }
+        .tab-item { text-decoration: none; color: #888; text-align: center; font-size: 0.7rem; }
+        .tab-item i { font-size: 1.3rem; display: block; margin-bottom: 3px; }
+        .tab-item.active { color: var(--mvs-blue); font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="https://i.ibb.co/Bm8J3MN/1000014823.png" class="logo-s">
+        <div style="font-size: 0.9rem; font-weight: bold;">Gallery & Updates</div>
+    </header>
+
+    <div class="container">
+        
+        <h3 class="section-title"><i class="fas fa-share-alt"></i> Follow Us</h3>
+        <div class="social-box">
+            <a href="https://www.instagram.com/gk_by_vishnuyash?igsh=MTJjaTdlOXp1ZHlhbQ==" target="_blank" class="social-icon"><i class="fab fa-instagram"></i>Instagram</a>
+            <a href="https://www.facebook.com/share/1CWDtEUtLH/" target="_blank" class="social-icon"><i class="fab fa-facebook"></i>Facebook</a>
+            <a href="https://youtube.com/@axelacadmy-im3pb?si=sgd1f1hzzNg1J1pH" target="_blank" class="social-icon"><i class="fab fa-youtube"></i>YouTube</a>
+        </div>
+
+        <h3 class="section-title"><i class="fas fa-newspaper"></i> Today's Special</h3>
+        <div class="update-card">
+            <span class="date-tag">30 March 2026</span>
+            <h4>Current Affairs: Space Mission 2026</h4>
+            <p>Bharat ka naya space mission launch hone wala hai. Iska asar hamari technology aur education par kya padega?</p>
+        </div>
+        <div class="update-card" style="border-left-color: var(--mvs-blue);">
+            <span class="date-tag">Education News</span>
+            <h4>Kahani: Koshish Karne Walon Ki...</h4>
+            <p>Ek choti si kahani jo bacchon ko self-study aur consistency ka mahatva samjhayegi.</p>
+        </div>
+
+        <h3 class="section-title"><i class="fas fa-images"></i> Creative Corner</h3>
+        <div class="grid">
+            <div class="grid-item">
+                <img src="https://via.placeholder.com/150" alt="Drawing 1">
+                <p>Wall Painting - School Ad</p>
+            </div>
+            <div class="grid-item">
+                <img src="https://via.placeholder.com/150" alt="Drawing 2">
+                <p>Cement Pole Art</p>
+            </div>
+            <div class="grid-item">
+                <img src="https://via.placeholder.com/150" alt="Event 1">
+                <p>Annual Function 2026</p>
+            </div>
+            <div class="grid-item">
+                <img src="https://via.placeholder.com/150" alt="Event 2">
+                <p>Science Experiment Day</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="tab-bar">
+        <a href="index.html" class="tab-item"><i class="fas fa-home"></i>Home</a>
+        <a href="about.html" class="tab-item"><i class="fas fa-id-card"></i>About</a>
+        <a href="courses.html" class="tab-item"><i class="fas fa-book-reader"></i>Courses</a>
+        <a href="gallery.html" class="tab-item active"><i class="fas fa-photo-video"></i>Gallery</a>
+    </div>
+
+</body>
+</html>

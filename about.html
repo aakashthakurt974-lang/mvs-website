@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Mahrshi Vedvyas Sansthan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --mvs-blue: #0d47a1;
+            --mvs-orange: #ff6f00;
+            --mvs-gold: #ffc107;
+            --bg-light: #f0f2f5;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: var(--bg-light); color: #333; padding-bottom: 80px; }
+
+        header {
+            background: var(--mvs-blue);
+            padding: 12px 15px;
+            display: flex;
+            align-items: center;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .logo-circle {
+            width: 45px; height: 45px;
+            background: white; border-radius: 50%;
+            border: 2px solid var(--mvs-gold);
+            overflow: hidden; margin-right: 12px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .logo-circle img { width: 100%; height: 100%; object-fit: cover; }
+
+        .about-hero {
+            background: var(--mvs-blue);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 0 0 35px 35px;
+        }
+        .about-hero h2 { font-size: 1.8rem; font-weight: 700; border-bottom: 3px solid var(--mvs-gold); display: inline-block; padding-bottom: 5px; }
+
+        .container { padding: 20px; max-width: 800px; margin: auto; }
+        .info-card {
+            background: white;
+            border-radius: 25px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .profile-section { text-align: center; margin-bottom: 10px; }
+        .profile-img {
+            width: 150px; height: 150px;
+            border-radius: 50%;
+            border: 5px solid var(--mvs-gold);
+            margin-bottom: 15px;
+            object-fit: cover;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+        .founder-name { color: var(--mvs-blue); font-weight: 700; font-size: 1.6rem; margin-bottom: 2px; }
+        .founder-sub { font-size: 0.9rem; color: var(--mvs-orange); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px; }
+
+        .vision-title {
+            display: flex; align-items: center; gap: 10px;
+            color: var(--mvs-orange); font-weight: 800; margin-bottom: 15px;
+            font-size: 1.2rem; text-transform: uppercase;
+        }
+        .story-text { font-size: 0.95rem; line-height: 1.8; color: #444; text-align: justify; margin-bottom: 15px; }
+        
+        .method-box {
+            background: #fff8e1;
+            border-radius: 15px;
+            padding: 20px;
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #5d4037;
+            border-left: 6px solid var(--mvs-gold);
+            font-style: italic;
+            margin: 15px 0;
+        }
+
+        .feature-item {
+            display: flex; align-items: flex-start; gap: 15px;
+            margin-bottom: 20px; padding: 15px;
+            background: #f9f9f9; border-radius: 15px;
+            transition: 0.3s;
+        }
+        .feature-item:hover { background: #f1f8ff; transform: translateX(5px); }
+        .feature-item i { color: var(--mvs-blue); font-size: 1.3rem; margin-top: 5px; }
+        .feature-item b { color: #1a237e; display: block; margin-bottom: 3px; font-size: 1rem; }
+        .feature-item div { font-size: 0.88rem; line-height: 1.5; color: #555; }
+
+        .tab-bar {
+            position: fixed; bottom: 0; width: 100%;
+            background: white; display: flex;
+            justify-content: space-around; padding: 12px 0;
+            box-shadow: 0 -3px 15px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+        .tab-item { text-decoration: none; color: #888; text-align: center; font-size: 0.75rem; }
+        .tab-item i { font-size: 1.4rem; display: block; margin-bottom: 4px; }
+        .tab-item.active { color: var(--mvs-blue); font-weight: bold; }
+
+        footer { text-align: center; font-size: 0.8rem; color: #777; padding: 30px 20px; background: #eee; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-circle">
+            <img src="https://i.ibb.co/Bm8J3MN/1000014823.png" alt="MVS Logo">
+        </div>
+        <div class="header-text">
+            <h1 style="font-size: 1rem;">MAHRSHI VEDVYAS</h1>
+            <p style="font-size: 0.7rem; color:var(--mvs-gold);">SANSTHAN • SAHDOURA</p>
+        </div>
+    </header>
+
+    <section class="about-hero">
+        <h2>Founder Parichay</h2>
+    </section>
+
+    <div class="container">
+        
+        <div class="info-card">
+            <div class="profile-section">
+                <img src="https://i.ibb.co/fz8CBcJX/1000014823.png" alt="Akash Thakur" class="profile-img">
+                <div class="founder-name">Akash Thakur</div>
+                <div class="founder-sub">Founder & Educator</div>
+                <p style="font-size: 0.9rem; color: #666; margin-bottom: 15px; font-weight: 600; background: #f0f2f5; display: inline-block; padding: 5px 15px; border-radius: 20px;">B.A. Hindi Literature | Govt. PG College</p>
+            </div>
+            <p style="font-size: 1.05rem; text-align: center; color: #1a237e; line-height: 1.6; font-weight: 600; font-style: italic;">
+                "Mahrshi Vedvyas Sansthan ka lakshya Sahdoura ke bacchon ko keval saakshar banana nahi, balki unhe <b>skilling aur conceptual clarity</b> ke saath kal ke digital Bharat ka neta banana hai."
+            </p>
+        </div>
+
+        <div class="info-card">
+            <div class="vision-title"><i class="fas fa-history"></i> 2 Saal Ka Sangharsh Aur Safalta</div>
+            <div class="story-text">
+                <p>Aaj se <b>2 saal pehle</b>, jab Sahdoura mein humne pehli class li thi, tab hamare paas sirf ek zid thi—shiksha ko badalne ki zid. Humne dekha ki kaise bacche sirf exams pass karne ke liye 'ratta' maar rahe hain, lekin unke pass koi real-world skill nahi hai.</p>
+                <p style="margin-top: 10px;">Shuruwat mushkil thi, resources kam the, lekin bacchon ki seekhne ki tadap ne humein kabhi rukne nahi diya. In 2 saalon mein humne <b>'Zero to Hero'</b> ka safar taye kiya hai. Aaj hamare bacche science ko sirf padhte nahi, use <b>water-rocket aur practical experiments</b> se jeete hain. Yeh sirf ek coaching nahi, Sahdoura ki ek educational kranti hai.</p>
+            </div>
+            <div class="method-box">
+                "Jab pura Bharat digital ban raha hai, toh hamare Sahdoura ka baccha peeche kyun rahe? Isliye hum NEP 2020 ke path par chalkar <b>'Why & How'</b> methodology ko apnaate hain."
+            </div>
+        </div>
+
+        <div class="info-card">
+            <div class="vision-title" style="color: var(--mvs-blue);"><i class="fas fa-star"></i> Sansthan Ki 5 Badi Khasiyat</div>
+            
+            <div class="feature-item">
+                <i class="fas fa-microscope"></i>
+                <div>
+                    <b>Practical Learning (No Ratta):</b> 
+                    Hum board par diagram nahi banate, hum experiment karke dikhaate hain. Hamare 10th Science ke experiment book iska praman hai.
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <i class="fas fa-laptop-code"></i>
+                <div>
+                    <b>Future-Ready Skills:</b> 
+                    Coding, Android App development aur Digital literacy hamare curriculum ka hissa hain. Hum bacchon ko job-seeker nahi, creator banate hain.
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <i class="fas fa-chess-knight"></i>
+                <div>
+                    <b>Competitive Foundation:</b> 
+                    MPPSC, UPSC aur Railway exams ke liye hum basic se itna mazboot karte hain ki bacchon ko aage chalkar coaching ki zarurat na pade.
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <i class="fas fa-heart"></i>
+                <div>
+                    <b>Mata-Pita Ka Bharosa:</b> 
+                    Har bacche par personal dhyan aur unki kamzoriyon ko taqat mein badalne ka sankalp. Hum result nahi, badlav dete hain.
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <i class="fas fa-palette"></i>
+                <div>
+                    <b>Holistic Development:</b> 
+                    Education ke saath Creativity. Hum bacchon ki art aur wall-writing skills ko bhi nikhara dete hain taki unka sarvangeen vikas ho.
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="tab-bar">
+        <a href="index.html" class="tab-item"><i class="fas fa-home"></i>Home</a>
+        <a href="about.html" class="tab-item active"><i class="fas fa-id-card"></i>About</a>
+        <a href="courses.html" class="tab-item"><i class="fas fa-book-reader"></i>Courses</a>
+        <a href="gallery.html" class="tab-item"><i class="fas fa-photo-video"></i>Gallery</a>
+    </div>
+
+    <footer>
+        &copy; 2026 Mahrshi Vedvyas Sansthan Sahdoura<br>
+        <b>The Axel Academy</b> | Developed by Akash Thakur
+    </footer>
+
+</body>
+</html>

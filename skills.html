@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>कौशल विकास | महर्षि वेदव्यास संस्थान</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --mvs-blue: #0d47a1; --mvs-gold: #ffc107; --mvs-orange: #ff6f00; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background: #f4f7fa; padding-bottom: 80px; }
+
+        .header { background: var(--mvs-blue); color: white; padding: 40px 20px; text-align: center; border-radius: 0 0 30px 30px; }
+        .container { padding: 15px; max-width: 600px; margin: auto; }
+
+        /* Founder Section */
+        .founder-card {
+            background: white; border-radius: 20px; padding: 20px; display: flex; align-items: center; gap: 15px;
+            margin-top: -35px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); border-left: 5px solid var(--mvs-gold);
+        }
+        .founder-img { width: 85px; height: 85px; border-radius: 12px; border: 2px solid var(--mvs-blue); object-fit: cover; }
+
+        .section-title { margin: 25px 0 15px; font-weight: 700; color: #333; display: flex; align-items: center; gap: 10px; }
+
+        /* Course Grid */
+        .skill-grid { display: grid; grid-template-columns: 1fr; gap: 15px; }
+        .skill-card { background: white; border-radius: 15px; padding: 18px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border: 1px solid #eee; }
+        .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .skill-title { font-weight: 700; color: #1a237e; font-size: 1rem; }
+        .price { background: #e8f5e9; color: #2e7d32; padding: 3px 10px; border-radius: 8px; font-weight: 700; font-size: 0.85rem; }
+        
+        .btn-enroll { width: 100%; background: var(--mvs-blue); color: white; border: none; padding: 13px; border-radius: 10px; font-weight: 700; margin-top: 10px; cursor: pointer; }
+
+        /* Payment Modal */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 2000; align-items: center; justify-content: center; }
+        .modal-content { background: white; width: 92%; max-width: 380px; padding: 25px; border-radius: 25px; text-align: center; }
+        
+        /* QR Container - Image Fit Fix */
+        .qr-container { width: 100%; margin: 15px 0; background: #fff; padding: 10px; border-radius: 15px; border: 1px solid #ddd; }
+        .qr-container img { width: 100%; height: auto; display: block; border-radius: 8px; }
+
+        .upi-box { background: #f0f2f5; padding: 12px; border-radius: 10px; font-weight: 700; margin: 10px 0; color: #512da8; border: 1.5px dashed #512da8; font-size: 0.9rem; }
+        .btn-pay-direct { background: #5f259f; color: white; border: none; padding: 15px; border-radius: 12px; font-weight: 700; width: 100%; margin-top: 5px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h2>महर्षि वेदव्यास संस्थान</h2>
+        <p style="font-size: 0.85rem; opacity: 0.9;">कौशल विकास कार्यक्रम - सहडोरा</p>
+    </div>
+
+    <div class="container">
+        <div class="founder-card">
+            <img src="https://i.ibb.co/fz8CBcJX/1000014823.png" class="founder-img" alt="Akash Thakur">
+            <div>
+                <p style="font-size: 0.7rem; color: var(--mvs-orange); font-weight: 700; text-transform: uppercase;">Founder</p>
+                <h3>आकाश ठाकुर</h3>
+                <p style="font-size: 0.75rem; color: #666;">म. वे. सं. सहडोरा</p>
+            </div>
+        </div>
+
+        <h3 class="section-title"><i class="fas fa-tools"></i> हमारे सभी कोर्सेज</h3>
+        <div class="skill-grid">
+            <div class="skill-card"><div class="card-head"><span class="skill-title">डिजिटल कौशल (Digital Skills)</span><span class="price">₹299</span></div><button class="btn-enroll" onclick="openPayment('Digital Skills', '299')">ENROLL NOW</button></div>
+            
+            <div class="skill-card"><div class="card-head"><span class="skill-title">YouTuber / कंटेंट क्रिएटर</span><span class="price">₹399</span></div><button class="btn-enroll" onclick="openPayment('YouTuber Course', '399')">ENROLL NOW</button></div>
+            
+            <div class="skill-card"><div class="card-head"><span class="skill-title">प्रोफेशनल एनिमेटर</span><span class="price">₹499</span></div><button class="btn-enroll" onclick="openPayment('Animator Course', '499')">ENROLL NOW</button></div>
+            
+            <div class="skill-card"><div class="card-head"><span class="skill-title">इलेक्ट्रॉनिक्स (Electronics)</span><span class="price">₹349</span></div><button class="btn-enroll" onclick="openPayment('Electronics', '349')">ENROLL NOW</button></div>
+            
+            <div class="skill-card"><div class="card-head"><span class="skill-title">मैनेजमेंट (Management)</span><span class="price">₹249</span></div><button class="btn-enroll" onclick="openPayment('Management Skills', '249')">ENROLL NOW</button></div>
+            
+            <div class="skill-card"><div class="card-head"><span class="skill-title">फाइनेंस (Finance)</span><span class="price">₹199</span></div><button class="btn-enroll" onclick="openPayment('Finance Course', '199')">ENROLL NOW</button></div>
+            
+            <div class="skill-card"><div class="card-head"><span class="skill-title">आर्ट्स (Arts)</span><span class="price">₹149</span></div><button class="btn-enroll" onclick="openPayment('Arts Course', '149')">ENROLL NOW</button></div>
+        </div>
+    </div>
+
+    <div id="payModal" class="modal">
+        <div class="modal-content">
+            <h3 id="pay-title" style="color: var(--mvs-blue);">Course Payment</h3>
+            <p id="pay-amt" style="color: #2e7d32; font-weight: 700; font-size: 1.4rem; margin: 8px 0;">₹0</p>
+            
+            <div class="qr-container">
+                <img src="https://i.ibb.co/VgnMvNn/1000014903.png" alt="PhonePe QR">
+            </div>
+
+            <div class="upi-box">UPI: 9516257132-2@ybl</div>
+
+            <button class="btn-pay-direct" id="upi-btn">
+                <i class="fas fa-mobile-alt"></i> PAY VIA ANY UPI APP
+            </button>
+
+            <button class="btn-enroll" style="background: #25D366; margin-top: 10px;" onclick="sendToWA()">
+                <i class="fab fa-whatsapp"></i> पेमेंट स्क्रीनशॉट भेजें
+            </button>
+            
+            <p onclick="closePay()" style="margin-top: 15px; color: #999; cursor: pointer; font-size: 0.85rem;">Cancel</p>
+        </div>
+    </div>
+
+    <script>
+        let currentCourse = "";
+        function openPayment(name, price) {
+            currentCourse = name;
+            document.getElementById('payModal').style.display = 'flex';
+            document.getElementById('pay-title').innerText = name;
+            document.getElementById('pay-amt').innerText = 'Fees: ₹' + price;
+            
+            document.getElementById('upi-btn').onclick = function() {
+                const upiUrl = `upi://pay?pa=9516257132-2@ybl&pn=Akash%20Thakur&am=${price}&cu=INR&tn=MVS_Enroll_${name}`;
+                window.location.href = upiUrl;
+            };
+        }
+
+        function closePay() { document.getElementById('payModal').style.display = 'none'; }
+
+        function sendToWA() {
+            const msg = `नमस्ते आकाश सर! मैंने "${currentCourse}" कोर्स के लिए पेमेंट कर दी है।`;
+            window.location.href = `https://wa.me/919516257132?text=${encodeURIComponent(msg)}`;
+        }
+    </script>
+</body>
+</html>
